@@ -17,7 +17,7 @@
   <h2>In short</h2>
   <ul>
     <li>The App has no accounts; we never ask for your name, email or phone number.</li>
-    <li>Your game results, nickname, language choice and birth year stay on your phone and are not sent to us.</li>
+    <li>Your game results, language choice and birth year stay on your phone. When you play a duel, only your nickname and that duel's scores go to our duel server.</li>
     <li>Ads are shown with Google AdMob, which collects device information to serve ads. Users under 18 and users who decline get non-personalised ads.</li>
     <li>We do not sell your data.</li>
   </ul>
@@ -26,7 +26,7 @@
   <p>Game results and scores, levels, Mind score, streak, duel history, an optional nickname, language and settings, and the birth year asked at first launch are stored only on your device. We use the birth year to apply the 13+ age limit and to decide whether ads may be personalised. Deleting the App deletes this data.</p>
 
   <h2>2. Friend duels</h2>
-  <p>When you share a duel invite, the code and link contain your nickname, the games played and your scores. You share this yourself, with the person and through the app you choose. The invite page is hosted on GitHub Pages; the code is read in the browser and not sent to us. GitHub may keep technical logs (such as IP addresses) when serving the page.</p>
+  <p>When you share a duel invite, the code and link contain your nickname, the games played and your scores. You share this yourself, with the person and through the app you choose. The invite page is hosted on GitHub Pages; GitHub may keep technical logs (such as IP addresses) when serving the page. For duels paired by link and for real-player matches in "Find a rival", your nickname, the duel's games and your scores, timestamps and a hashed version of a random secret key kept on your phone are sent to our duel server (Supabase, servers in the EU); the server technically processes your IP address while connected. In "Find a rival" your scores may be shown with your nickname to the next player who plays the same games. No account, email or birth year is sent. Duels unused for 60 days are deleted automatically; to have one deleted sooner, email us its duel code.</p>
 
   <h2>3. Ads (Google AdMob)</h2>
   <p>The free version shows ads. Google AdMob may collect data such as the advertising ID, IP address, device and app information and ad interactions to serve and measure ads and prevent fraud. In regions such as the EEA and the UK, Google's consent form is shown. For users under 18 and users who decline, only non-personalised ads are requested. Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your advertising ID in your phone's settings.</p>
@@ -38,7 +38,7 @@
   <p>To fix crashes, crash reports (device model, OS version, app version, technical details of the error) may be sent to Sentry; they do not contain information that identifies you. To see how the App is used, anonymous usage statistics (for example: app opened, game finished with its score, daily test finished, Pro screen viewed) are sent to PostHog (servers in the EU) with a random install number; they contain no name, birth year, advertising ID or location, and you can turn them off in Profile → "Anonymous usage statistics". The App downloads updates from Expo (EAS Update) servers, which processes technical data such as IP address and device/version information.</p>
 
   <h2>6. Service providers and international transfers</h2>
-  <p>Google (AdMob), RevenueCat, Sentry, PostHog, Expo and GitHub process data under their own privacy policies, mostly on servers outside Türkiye. This is necessary to provide their services.</p>
+  <p>Google (AdMob), RevenueCat, Sentry, PostHog, Supabase, Expo and GitHub process data under their own privacy policies, mostly on servers outside Türkiye. This is necessary to provide their services.</p>
 
   <h2>7. Age limit</h2>
   <p>The App is for ages 13 and up. Users who state they are under 13 cannot use it. If you believe we process data of a child under 13, contact us.</p>

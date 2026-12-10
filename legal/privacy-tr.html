@@ -17,7 +17,7 @@
   <h2>Kısaca</h2>
   <ul>
     <li>Uygulamada hesap yoktur; ad, e-posta veya telefon numarası istemeyiz.</li>
-    <li>Oyun sonuçların, takma adın, dil seçimin ve doğum yılın yalnızca telefonunda saklanır, bize gönderilmez.</li>
+    <li>Oyun sonuçların, dil seçimin ve doğum yılın yalnızca telefonunda saklanır. Düello oynadığında yalnızca takma adın ve o düellonun skorları düello sunucumuza gider.</li>
     <li>Reklamlar Google AdMob ile gösterilir. AdMob, reklam göstermek için cihaz bilgileri toplar. 18 yaşından küçükler ve izin vermeyenler kişiselleştirilmemiş reklam görür.</li>
     <li>Verilerini satmayız.</li>
   </ul>
@@ -26,7 +26,7 @@
   <p>Oyun sonuçları ve skorlar, seviyeler, Zihin skoru, seri bilgisi, düello geçmişi, isteğe bağlı takma ad, dil ve ayarlar ile ilk açılışta sorulan doğum yılı yalnızca cihazında saklanır. Doğum yılını 13 yaş sınırını uygulamak ve reklamların kişiselleştirilip kişiselleştirilemeyeceğine karar vermek için kullanırız. Uygulamayı silersen bu veriler de silinir.</p>
 
   <h2>2. Arkadaş düellosu</h2>
-  <p>Bir düello daveti paylaştığında davet kodu ve linki; takma adını, oynanan oyunları ve skorlarını içerir. Bu bilgiyi yalnızca sen, seçtiğin kişiyle, seçtiğin uygulama üzerinden paylaşırsın. Davet sayfası GitHub Pages üzerinde barındırılır; kod tarayıcıda okunur, bize gönderilmez. GitHub, sayfayı sunarken teknik kayıtlar (ör. IP adresi) tutabilir.</p>
+  <p>Bir düello daveti paylaştığında davet kodu ve linki; takma adını, oynanan oyunları ve skorlarını içerir. Bu bilgiyi yalnızca sen, seçtiğin kişiyle, seçtiğin uygulama üzerinden paylaşırsın. Davet sayfası GitHub Pages üzerinde barındırılır; GitHub, sayfayı sunarken teknik kayıtlar (ör. IP adresi) tutabilir. Link ile eşleşen düellolarda ve "Rakip ara"da gerçek oyuncularla eşleşmek için düello sunucumuza (Supabase, sunucular AB'de) takma adın, düellonun oyunları ve skorların, oluşturulma zamanı ve telefonunda saklanan rastgele bir gizli anahtarın şifrelenmiş hali gönderilir; sunucu bağlantı sırasında IP adresini teknik olarak işler. "Rakip ara"da skorların, aynı oyunları oynayan bir sonraki oyuncuya takma adınla birlikte gösterilebilir. Hesap, e-posta veya doğum yılı gönderilmez. 60 gün boyunca kullanılmayan düellolar otomatik silinir; daha önce silinmesini istersen bize e-postayla düello kodunu bildir.</p>
 
   <h2>3. Reklamlar (Google AdMob)</h2>
   <p>Ücretsiz sürümde reklam gösterilir. Google AdMob reklam göstermek, ölçmek ve kötüye kullanımı önlemek için reklam kimliği, IP adresi, cihaz ve uygulama bilgileri, reklam etkileşimleri gibi verileri toplayabilir. Avrupa Ekonomik Alanı, Birleşik Krallık gibi bölgelerde Google'ın izin formu gösterilir. 18 yaşından küçük kullanıcılara ve izin vermeyenlere yalnızca kişiselleştirilmemiş reklam istenir. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google iş ortağı siteleri</a>. Telefonunun ayarlarından reklam kimliğini sıfırlayabilir veya silebilirsin.</p>
@@ -38,7 +38,7 @@
   <p>Uygulamanın çökmelerini düzeltmek için hata raporları (cihaz modeli, işletim sistemi sürümü, uygulama sürümü, hatanın teknik ayrıntıları) Sentry hizmetine gönderilebilir; bu raporlar seni tanımlayan bilgi içermez. Uygulamanın nasıl kullanıldığını görmek için anonim kullanım istatistikleri (ör. uygulama açıldı, oyun bitti ve puanı, günün testi bitti, Pro ekranı görüntülendi) rastgele bir kurulum numarasıyla PostHog hizmetine (sunucular AB'de) gönderilir; adını, doğum yılını, reklam kimliğini veya konumunu içermez ve Profil → "Anonim kullanım istatistikleri" ayarından kapatabilirsin. Uygulama, güncellemeleri Expo (EAS Update) sunucularından indirir; bu sırada IP adresi ve cihaz/sürüm bilgileri gibi teknik veriler işlenir.</p>
 
   <h2>6. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
-  <p>Google (AdMob), RevenueCat, Sentry, PostHog, Expo ve GitHub, verileri kendi gizlilik politikalarına göre ve çoğunlukla Türkiye dışındaki sunucularda işler. Bu aktarım, ilgili hizmetlerin sunulması için gereklidir.</p>
+  <p>Google (AdMob), RevenueCat, Sentry, PostHog, Supabase, Expo ve GitHub, verileri kendi gizlilik politikalarına göre ve çoğunlukla Türkiye dışındaki sunucularda işler. Bu aktarım, ilgili hizmetlerin sunulması için gereklidir.</p>
 
   <h2>7. Yaş sınırı</h2>
   <p>Uygulama 13 yaş ve üzeri içindir. 13 yaşından küçük olduğunu belirten kullanıcılar uygulamayı kullanamaz. 13 yaşından küçük bir çocuğa ait veri işlediğimizi düşünüyorsan bize yaz.</p>

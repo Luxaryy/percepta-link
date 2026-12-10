@@ -37,7 +37,7 @@
 </main>
 <script>
   // Duel invite page. The code travels in ?c= and never leaves the browser: no tracking, no server.
-  // Format: P1.c.<seed>.<name>.<a1-a2-a3>.<check> (challenge) or P1.a.… (answer). The app checks it.
+  // ?r=<8-char room code> (server duel) or ?c=<code>. Code format: P1.c.<seed>.<name>.<a1-a2-a3>.<check> (challenge) or P1.a.… (answer). The app checks it.
   var tr = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0;
   var T = tr ? {
     challenge: function (n) { return n + ' seni düelloya çağırdı!'; },
@@ -46,7 +46,9 @@
     answerBody: 'Sonucu görmek için uygulamada aç.',
     open: 'Uygulamada aç', copy: 'Kodu kopyala', copied: 'Kopyalandı',
     note: 'Açılmazsa: kodu kopyala, Percepta IQ’da Arena → Arkadaş düellosu bölümüne yapıştır. Percepta IQ yakında Google Play’de.',
-    bad: 'Bu davet linki eksik ya da bozuk.', total: 'toplam puan'
+    bad: 'Bu davet linki eksik ya da bozuk.', total: 'toplam puan',
+    room: 'Düello daveti!', roomBody: 'Linki uygulamada açınca davet edenle otomatik eşleşirsin. Aynı 3 oyunu oynayın, sonra istediğiniz kadar rövanş yapın.',
+    roomNote: 'Açılmazsa: kodu kopyala, Percepta IQ’da Arena → Arkadaş düellosu bölümüne yapıştır. Percepta IQ yakında Google Play’de.'
   } : {
     challenge: function (n) { return n + ' challenged you to a duel!'; },
     answer: function (n) { return n + ' played your duel!'; },
@@ -54,14 +56,31 @@
     answerBody: 'Open it in the app to see the result.',
     open: 'Open in the app', copy: 'Copy the code', copied: 'Copied',
     note: 'If it doesn’t open: copy the code and paste it into Arena → Friend duel in Percepta IQ. Percepta IQ is coming to Google Play soon.',
-    bad: 'This invite link is incomplete or broken.', total: 'total score'
+    bad: 'This invite link is incomplete or broken.', total: 'total score',
+    room: 'Duel invite!', roomBody: 'Open the link in the app and you are paired with your friend automatically. Play the same 3 games, then rematch as often as you like.',
+    roomNote: 'If it doesn’t open: copy the code and paste it into Arena → Friend duel in Percepta IQ. Percepta IQ is coming to Google Play soon.'
   };
   document.documentElement.lang = tr ? 'tr' : 'en';
-  var code = new URLSearchParams(location.search).get('c') || '';
+  var params = new URLSearchParams(location.search);
+  var room = (params.get('r') || '').toUpperCase();
+  var code = params.get('c') || '';
   var parts = code.split('.');
   var $ = function (id) { return document.getElementById(id); };
   var ok = /^P1\.[ca]\./.test(code) && parts.length >= 6;
-  if (!ok) {
+  if (/^[A-Z2-9]{8}$/.test(room)) {
+    // Server room: only the room code is in the link; the app pairs the players.
+    $('title').textContent = T.room;
+    $('total').style.display = 'none';
+    $('body').textContent = T.roomBody;
+    $('open').textContent = T.open;
+    $('open').href = 'percepta://friend?room=' + room;
+    $('copy').textContent = T.copy;
+    $('code').textContent = room;
+    $('note').textContent = T.roomNote;
+    $('copy').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(room).then(function () { $('copy').textContent = T.copied; });
+    };
+  } else if (!ok) {
     $('title').textContent = T.bad;
     ['open', 'copy', 'code', 'total'].forEach(function (id) { $(id).style.display = 'none'; });
     $('note').textContent = T.note;
